@@ -1,0 +1,84 @@
+ASSIGNMENT 8 — SINGLE-AREA OSPFv2
+===================================
+
+TOPOLOGY
+PC0 Fa0 -> Router3 Gi0/0
+Router3 Gi0/1 -> Router4 Gi0/0
+Router4 Gi0/1 -> Router5 Gi0/0
+Router5 Gi0/1 -> PC1 Fa0
+
+IP ADDRESSING
+Router3 Gi0/0: 192.168.1.1 /24
+Router3 Gi0/1: 10.0.12.1 /30
+Router4 Gi0/0: 10.0.12.2 /30
+Router4 Gi0/1: 10.0.23.1 /30
+Router5 Gi0/0: 10.0.23.2 /30
+Router5 Gi0/1: 192.168.3.1 /24
+
+PC0: IP 192.168.1.2 | Mask 255.255.255.0 | Gateway 192.168.1.1
+PC1: IP 192.168.3.2 | Mask 255.255.255.0 | Gateway 192.168.3.1
+
+
+ROUTER3 — CLI
+enable
+configure terminal
+hostname Router3
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+exit
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 0
+network 10.0.12.0 0.0.0.3 area 0
+end
+
+
+ROUTER4 — CLI
+enable
+configure terminal
+hostname Router4
+interface gigabitEthernet 0/0
+ip address 10.0.12.2 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 10.0.23.1 255.255.255.252
+no shutdown
+exit
+router ospf 1
+network 10.0.12.0 0.0.0.3 area 0
+network 10.0.23.0 0.0.0.3 area 0
+end
+
+
+
+ROUTER5 — CLI
+enable
+configure terminal
+hostname Router5
+interface gigabitEthernet 0/0
+ip address 10.0.23.2 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 192.168.3.1 255.255.255.0
+no shutdown
+exit
+router ospf 1
+network 10.0.23.0 0.0.0.3 area 0
+network 192.168.3.0 0.0.0.255 area 0
+end
+
+
+
+VERIFY
+show ip ospf neighbor
+show ip route
+show ip protocols
+PC0: ping 192.168.3.2
+
+Save Packet Tracer project as Assignment_08_OSPF.pkt.

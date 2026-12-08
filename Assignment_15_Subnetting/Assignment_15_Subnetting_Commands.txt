@@ -1,0 +1,86 @@
+ASSIGNMENT 15 – SUBNETTING AND IP ADDRESSING (PACKET TRACER)
+
+TOPOLOGY
+PC0 Fa0  --------  Router0 G0/0
+PC1 Fa0  --------  Router0 G0/1
+
+Use automatic cable selection in Packet Tracer if required.
+No switch is necessary for this topology.
+
+SUBNETTING
+
+Original network: 192.168.1.0/24
+Divide it into two /26 subnets.
+
+Subnet 1
+Network ID:       192.168.1.0
+Usable IP range:  192.168.1.1 – 192.168.1.62
+Broadcast:        192.168.1.63
+Subnet mask:      255.255.255.192
+
+Subnet 2
+Network ID:       192.168.1.64
+Usable IP range:  192.168.1.65 – 192.168.1.126
+Broadcast:        192.168.1.127
+Subnet mask:      255.255.255.192
+
+
+PC CONFIGURATION
+
+PC0
+Desktop > IP Configuration
+IP Address:       192.168.1.2
+Subnet Mask:      255.255.255.192
+Default Gateway:  192.168.1.1
+
+PC1
+Desktop > IP Configuration
+IP Address:       192.168.1.66
+Subnet Mask:      255.255.255.192
+Default Gateway:  192.168.1.65
+
+
+ROUTER0 CLI CONFIGURATION
+
+enable
+configure terminal
+
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.192
+no shutdown
+exit
+
+interface gigabitEthernet 0/1
+ip address 192.168.1.65 255.255.255.192
+no shutdown
+exit
+
+end
+copy running-config startup-config
+
+
+VERIFICATION
+
+On Router0:
+show ip interface brief
+show ip route
+
+Both interfaces should show up/up.
+
+On PC0 > Desktop > Command Prompt:
+ping 192.168.1.66
+
+Expected result: Successful replies from 192.168.1.66.
+The first ping may time out while ARP resolves the destination MAC address.
+Run the ping again to confirm connectivity.
+
+
+SAVING
+
+1. Run "copy running-config startup-config" on Router0 to save its configuration.
+2. Press Ctrl + S to save the Packet Tracer project.
+3. Save the file as Assignment_15.pkt.
+
+NOTE
+PC IP settings are saved with the Packet Tracer project. No separate CLI save command is needed for PCs.
+There is no switch in this topology.

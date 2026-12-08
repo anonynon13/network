@@ -1,0 +1,5 @@
+# Compiled programs (rebuild with the compile command at the end of each .cpp file)
+*.exe
+
+# Wireshark captures contain real network traffic and addresses
+*.pcap

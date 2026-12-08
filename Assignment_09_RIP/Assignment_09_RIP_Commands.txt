@@ -1,0 +1,87 @@
+ASSIGNMENT 9 — DYNAMIC ROUTING USING RIP v2
+============================================
+
+TOPOLOGY
+PC0 Fa0 -> Router0 Gi0/0
+Router0 Gi0/1 -> Router1 Gi0/0
+Router1 Gi0/1 -> Router2 Gi0/0
+Router2 Gi0/1 -> PC1 Fa0
+
+IP ADDRESSING
+Router0 Gi0/0: 192.168.1.1 /24
+Router0 Gi0/1: 10.0.12.1 /30
+Router1 Gi0/0: 10.0.12.2 /30
+Router1 Gi0/1: 10.0.23.1 /30
+Router2 Gi0/0: 10.0.23.2 /30
+Router2 Gi0/1: 192.168.3.1 /24
+
+PC0: IP 192.168.1.2 | Mask 255.255.255.0 | Gateway 192.168.1.1
+PC1: IP 192.168.3.2 | Mask 255.255.255.0 | Gateway 192.168.3.1
+
+
+ROUTER0 — CLI
+enable
+configure terminal
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 10.0.0.0
+end
+copy running-config startup-config
+
+
+ROUTER1 — CLI
+enable
+configure terminal
+interface gigabitEthernet 0/0
+ip address 10.0.12.2 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 10.0.23.1 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+end
+copy running-config startup-config
+
+
+ROUTER2 — CLI
+enable
+configure terminal
+interface gigabitEthernet 0/0
+ip address 10.0.23.2 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 192.168.3.1 255.255.255.0
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.3.0
+end
+copy running-config startup-config
+
+
+VERIFY
+show ip route
+show ip protocols
+PC0: ping 192.168.3.2
+
+Look for RIP routes marked R.
+Save Packet Tracer project as Assignment_09_RIP.pkt.
